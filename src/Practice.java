@@ -85,12 +85,15 @@ public class Practice {
     public static int countUniqueEvens(TreeNode root) {
         if(root == null){return 0;}
         int result = 0;
+        Set<Integer> EvenN = allValues(root);
         if(root.data % 2 == 0 ){
-            result += 1;
+            EvenN.add(root.data);
         }
-        int left = countUniqueEvens(root.left);
-        int right = countUniqueEvens(root.right);
-        result += left + right;
+        for(int i : EvenN){
+            if(i % 2 == 0){
+                result++;
+            }
+        }
         return result;
     }
 
