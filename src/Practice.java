@@ -83,7 +83,15 @@ public class Practice {
      *         or 0 if there are none or root is null
      */
     public static int countUniqueEvens(TreeNode root) {
-        return 0;
+        if(root == null){return 0;}
+        int result = 0;
+        if(root.data % 2 == 0 ){
+            result += 1;
+        }
+        int left = countUniqueEvens(root.left);
+        int right = countUniqueEvens(root.right);
+        result += left + right;
+        return result;
     }
 
     /**
